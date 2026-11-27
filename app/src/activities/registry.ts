@@ -1,4 +1,5 @@
 import AnimalGame from "./AnimalGame";
+import Cafe from "./Cafe";
 import CloheartPets from "./CloheartPets";
 import ColorLab from "./ColorLab";
 import ColoringBook from "./ColoringBook";
@@ -18,6 +19,7 @@ export const ACTIVITIES: Activity[] = [
   { id: "animal-game", title: "Animal Game", emoji: "🐸", color: "bg-[#5aa84a]", profiles: ["hazel", "violet"], Component: AnimalGame },
   { id: "piano", title: "Piano", emoji: "🎹", color: "bg-[#9b5fc0]", profiles: ["hazel", "violet"], Component: Piano },
   { id: "cloheart", title: "Cloheart Pets", emoji: "🐶", color: "bg-[#e57aa0]", profiles: ["hazel", "violet"], Component: CloheartPets },
+  { id: "cafe", title: "Cafe", titles: { violet: "Violet's Cafe" }, emoji: "☕", color: "bg-[#c4476f]", profiles: ["violet"], Component: Cafe },
   { id: "kitty-count", title: "Count Friends", emoji: "🐱", color: "bg-[#e5736b]", profiles: ["violet"], Component: KittyCount },
   { id: "letter-pals", title: "Letter Pals", emoji: "🔤", color: "bg-[#8a6bbf]", profiles: ["violet"], Component: LetterPals },
   { id: "trace-it", title: "Trace It", emoji: "✏️", color: "bg-[#3fa7a0]", profiles: ["violet"], Component: TraceIt },

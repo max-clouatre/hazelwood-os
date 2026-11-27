@@ -74,3 +74,6 @@ Add new entries the moment they arrive (`/log-feedback`).
 
 ## 2026-11-17: Cloheart Pets request (relayed from another chat)
 - A virtual pet from photos of the family's own pets (PS1 look, procedural rig, traits from a vision model); care loop that never punishes; a room to wander; big touch targets. Start with a plan and one pet, one room, feed and pet. Status: phase 0 built with placeholder pets; waiting for the photos.
+
+## 2026-11-27: Violet's Cafe request
+- Max: "make a "cafe" app for Violet in our kids app that gives her a cash register, cafe menu for different items etc. she loves playing Cafe and getting people's orders and making them pay for things ha". Status: 🟡 built [B-32], awaiting Max's play-test.

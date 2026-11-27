@@ -2,6 +2,14 @@
 
 Verification column: **F** = fast e2e suite passed, **S** = slow suite passed, **B** = built only, **-** = not run.
 
+## 2026-11-27: Violet's Cafe
+- New Violet activity **Violet's Cafe ☕**: pretend cafe for a 3-year-old. A picture menu of 12 items with simple prices (1 to 3): cocoa, juice, milk, lemonade, cookie, donut, cupcake, croissant, muffin, pancakes, ice cream, and **Make a drink** (pick a cup, a flavour and toppings).
+- **Two ways to play** from the cafe door: **Grown-up orders** (someone tells Violet what they want; she taps it onto the ticket, taps a row to take one off, then Pay) and **Animal friends** (a bunny, bear, kitty, puppy, fox or panda shows its order in pictures; wrong items get a gentle "Bunny wants..."; orders grow from 1 to 3 items and totals stay at 6 or less).
+- **Cash register:** the grown-up pays from a wallet of play coins (1) and bills (5, 10); animal friends hand theirs over and it is counted aloud. "Ring it up!" gives a cha-ching. Overpaying opens the drawer to give change (from the fourth friend some pay with a 5); too much change is refused kindly. A printed receipt shows items, total, paid and change, and every sale earns a star.
+- All art is original inline SVG; all sounds are synthesized; nothing new is saved.
+- Code: `activities/cafe/` (`data.ts` menu, money, orders and `CAFE_TUNING`; `Art.tsx`; `Cafe.tsx`; `sound.ts`). Test `cafe` (fast suite) written; layouts for 960x600, 600x960, 800x480, 390x844.
+- Verification: **B** (built and typechecked). The e2e test was not run (no browser in the build session); the order and change logic was checked with a script (4,800 animal orders). Not verified: how it looks and plays on the real tablet.
+
 ## 2026-11-21: Cloheart Pets Yard scene
 - New room theme **Yard 🌳** (Style > Rooms; saved with the other themes, nothing else changes): a sunny garden in the same PS1 look. Grass, a picket fence, a tree with apples to nap under, flowers, a bush, a picnic blanket, a wading pool with a rubber duck for baths, and a sun by day that becomes the moon at night.
 - **Three butterflies** drift about; while wandering the pet sometimes chases one (and gets a couple of hearts). The butterflies sleep at night. Feed, Play, Bath, Nap, Trick and Pet all work as in the room.
