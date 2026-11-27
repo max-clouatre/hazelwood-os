@@ -12,6 +12,10 @@ export const DEFAULT_SPELLING = [
   "where", "would", "ocean", "plant", "magnet", "rainbow",
 ];
 
+/** Hazel's Cafe: cafe stars unlock harder levels; savings are play money in cents. */
+export interface HazelCafeSave { stars: number; days: number; savings: number; bestDay: number; level: number; helper: boolean }
+export const initialHazelCafe: HazelCafeSave = { stars: 0, days: 0, savings: 0, bestDay: 0, level: 1, helper: false };
+
 interface State {
   stars: PerKid<number>;
   stickers: PerKid<number>; // how many stickers unlocked
@@ -29,6 +33,7 @@ interface State {
   played: PerKid<{ day: string; sec: number }>;
   sound: boolean;
   music: boolean; // background music on/off (sound must also be on)
+  hazelCafe: HazelCafeSave; // Hazel's Cafe progress (added 2026-11-27; older saves get the default)
 }
 
 const KEY = "hwos:v1"; // same key as before: older saves load and fill in new fields
@@ -49,6 +54,7 @@ const initial: State = {
   played: { hazel: { day: "", sec: 0 }, violet: { day: "", sec: 0 } },
   sound: true,
   music: true,
+  hazelCafe: initialHazelCafe,
 };
 
 function load(): State {
@@ -66,6 +72,7 @@ function load(): State {
         wilds: { ...initialWilds, ...saved.wilds },
         limitMin: { ...initial.limitMin, ...saved.limitMin },
         played: { ...initial.played, ...saved.played },
+        hazelCafe: { ...initial.hazelCafe, ...saved.hazelCafe },
       };
       // a newer weekly list from school: adopt it once, keep misses only for words still on it
       if (saved.spellingId !== WEEKLY_LIST.id) {

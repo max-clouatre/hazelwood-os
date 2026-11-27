@@ -18,6 +18,7 @@ const TESTS = [
   { name: "update", file: "update.js", fast: true, own: true, what: "Grown-up update button installs a newer build, keeps progress" },
   { name: "music", file: "music.js", fast: true, what: "every song renders at sane levels; live switching has no errors" },
   { name: "cafe", file: "cafe.js", fast: true, what: "Violet's Cafe: order, pay, change, receipt, star; animal friends; make-a-drink; layouts" },
+  { name: "hazel-cafe", file: "hazel-cafe.js", fast: true, what: "Hazel's Cafe: written orders, ticket check, typing the total, counting change, tips, a day, level unlocks, made drinks, layouts" },
   { name: "music-switching", file: "music-switching.js", fast: true, what: "only one song chain alive; leaving Hazelwild silences it" },
   { name: "landing", file: "landing.js", fast: true, what: "merged landing meadow, crew picker, workers in camp yard and on the map" },
   { name: "animal-game", file: "animal-game.js", fast: true, what: "Animal Game: categories, timed shouts, pause, skip, stars" },

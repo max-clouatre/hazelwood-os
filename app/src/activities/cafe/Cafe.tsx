@@ -538,8 +538,10 @@ function Receipt({ ticket, total, paid, change, kid, who, wide, onNext }: {
   );
 }
 
-function DrinkBuilder({ d, wide, onCup, onFlavor, onTop, onAdd, onClose }: {
+/** Also used by Hazel's Cafe, which passes the order to copy (`note`) and its own price label. */
+export function DrinkBuilder({ d, wide, onCup, onFlavor, onTop, onAdd, onClose, note, price = "3" }: {
   d: DrinkSpec; wide: boolean; onCup: (c: Cup) => void; onFlavor: (id: string) => void; onTop: (t: Topping) => void; onAdd: () => void; onClose: () => void;
+  note?: string; price?: string;
 }) {
   const preview = (
     <div className={`shrink-0 rounded-3xl bg-cream p-2 shadow-lg ${wide ? "h-64 w-64" : "h-44 w-44"}`} data-testid="drink-preview">
@@ -551,7 +553,7 @@ function DrinkBuilder({ d, wide, onCup, onFlavor, onTop, onAdd, onClose }: {
   return (
     <div className="absolute inset-0 z-30 flex flex-col bg-plum p-3" data-testid="builder">
       <div className="flex items-center justify-between pb-2">
-        <span className="text-2xl font-bold drop-shadow">Make a drink</span>
+        <span className="min-w-0 text-2xl font-bold drop-shadow">Make a drink{note ? <span className="block text-lg font-semibold leading-tight" data-testid="drink-note">{note}</span> : null}</span>
         <button onClick={onClose} aria-label="Close" className="h-12 w-12 rounded-full bg-white text-2xl font-bold text-ink shadow active:scale-95">✕</button>
       </div>
       <div className={`flex min-h-0 flex-1 items-center justify-center gap-3 ${wide ? "flex-row" : "flex-col"}`}>
@@ -581,7 +583,7 @@ function DrinkBuilder({ d, wide, onCup, onFlavor, onTop, onAdd, onClose }: {
           </div>
           <button onClick={onAdd} data-testid="add-drink"
             className="mt-1 flex items-center justify-center gap-2 rounded-3xl bg-[#5aa84a] px-4 py-2 text-2xl font-bold text-white shadow-lg active:scale-95">
-            ✓ Add <span className="flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-ink bg-mustard text-xl text-ink">3</span>
+            ✓ Add <span className="flex h-9 min-w-[2.25rem] items-center justify-center rounded-full border-[3px] border-ink bg-mustard px-1 text-xl text-ink">{price}</span>
           </button>
         </div>
       </div>

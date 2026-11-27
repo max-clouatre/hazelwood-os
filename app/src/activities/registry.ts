@@ -3,6 +3,7 @@ import Cafe from "./Cafe";
 import CloheartPets from "./CloheartPets";
 import ColorLab from "./ColorLab";
 import ColoringBook from "./ColoringBook";
+import HazelCafe from "./HazelCafe";
 import Hazelwild from "./Hazelwild";
 import KittyCount from "./KittyCount";
 import LetterPals from "./LetterPals";
@@ -23,6 +24,7 @@ export const ACTIVITIES: Activity[] = [
   { id: "kitty-count", title: "Count Friends", emoji: "🐱", color: "bg-[#e5736b]", profiles: ["violet"], Component: KittyCount },
   { id: "letter-pals", title: "Letter Pals", emoji: "🔤", color: "bg-[#8a6bbf]", profiles: ["violet"], Component: LetterPals },
   { id: "trace-it", title: "Trace It", emoji: "✏️", color: "bg-[#3fa7a0]", profiles: ["violet"], Component: TraceIt },
+  { id: "hazel-cafe", title: "Hazel's Cafe", emoji: "🧁", color: "bg-[#d9773b]", profiles: ["hazel"], Component: HazelCafe },
   { id: "hazelwild", title: "Hazelwild", emoji: "🐾", color: "bg-[#4f9a5f]", profiles: ["hazel"], Component: Hazelwild },
   { id: "spelling", title: "Spelling Unicorn", emoji: "🦄", color: "bg-[#9b5fc0]", profiles: ["hazel"], Component: SpellingUnicorn },
   { id: "sink-float", title: "Sink or Float?", emoji: "🌊", color: "bg-[#3f8fd0]", profiles: ["hazel"], Component: SinkFloat },
