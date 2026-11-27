@@ -79,4 +79,4 @@ Add new entries the moment they arrive (`/log-feedback`).
 - Max: "make a "cafe" app for Violet in our kids app that gives her a cash register, cafe menu for different items etc. she loves playing Cafe and getting people's orders and making them pay for things ha". Status: 🟡 built [B-32], awaiting Max's play-test.
 
 ## 2026-11-27: Hazel's Cafe request
-- Max: "hazel wants her own cafe also, little more advanced". Status: 🟡 built on a branch [B-33], awaiting Max's yes to add it to the kids app.
+- Max: "hazel wants her own cafe also, little more advanced". Status: 🟡 built on a branch [B-33], shipped to main; awaiting Hazel's play-test. Max on asking: "the answer has always been yes to that question, come on" (ship finished kids-app work to main without asking).

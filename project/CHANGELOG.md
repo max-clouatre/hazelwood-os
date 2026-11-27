@@ -2,7 +2,7 @@
 
 Verification column: **F** = fast e2e suite passed, **S** = slow suite passed, **B** = built only, **-** = not run.
 
-## 2026-11-27: Hazel's Cafe (branch, awaiting Max's yes for main)
+## 2026-11-27: Hazel's Cafe
 - New Hazel activity **Hazel's Cafe 🧁**, a step up from Violet's Cafe for a 7-year-old. A chalkboard menu she reads, with prices in dollars and cents; customers (the same animal friends) write their orders in a speech bubble (🔊 reads it aloud): several items, "two of" and "three of", and from the Corner Cafe on, a drink made to order ("a warm chocolate drink with whipped cream in a mug").
 - **She does the work:** taps the order onto the ticket and rings it (a wrong ticket gets the customer's own words back, e.g. "I didn't ask for a cookie"), adds it up and **types the total on the register keypad** (hint 1 lines up the prices, hint 2 splits dollars and cents; an optional **Adding helper** for hard days, also a Door switch), then **counts out change from the drawer**: the register shows the total and what was paid but never the change (hint 1 counts up, hint 2 suggests the next coin and makes it glow). Too much or too little change gets a kind reply. Exact money skips change.
 - **Fun parts:** tips into a tip jar for smooth sales, a daily special with the old price struck through, a receipt, day earnings, cafe savings and best day on the Door, 1-3 **cafe stars** per day (1 always, more for sales with no hints or slips) that unlock **4 levels**: Lemonade Stand (whole dollars, $1 and $5 bills), Bake Shop (quarters, tips), Corner Cafe (5¢ steps, specials, made drinks, nickels and dimes), Grand Cafe (pennies, 6 customers, no pictures on the menu, some customers pay smart amounts). Every sale also earns a regular star.
