@@ -5,6 +5,7 @@ import ColorLab from "./ColorLab";
 import ColoringBook from "./ColoringBook";
 import HazelCafe from "./HazelCafe";
 import Hazelwild from "./Hazelwild";
+import Hollowhatch from "./Hollowhatch";
 import KittyCount from "./KittyCount";
 import LetterPals from "./LetterPals";
 import MagnetMystery from "./MagnetMystery";
@@ -19,6 +20,7 @@ import type { Activity } from "./types";
 export const ACTIVITIES: Activity[] = [
   { id: "animal-game", title: "Animal Game", emoji: "🐸", color: "bg-[#5aa84a]", profiles: ["hazel", "violet"], Component: AnimalGame },
   { id: "piano", title: "Piano", emoji: "🎹", color: "bg-[#9b5fc0]", profiles: ["hazel", "violet"], Component: Piano },
+  { id: "hollowhatch", title: "Hollowhatch", emoji: "🥚", color: "bg-[#3f8a5a]", profiles: ["hazel", "violet"], Component: Hollowhatch },
   { id: "cloheart", title: "Cloheart Pets", emoji: "🐶", color: "bg-[#e57aa0]", profiles: ["hazel", "violet"], Component: CloheartPets },
   { id: "cafe", title: "Cafe", titles: { violet: "Violet's Cafe" }, emoji: "☕", color: "bg-[#c4476f]", profiles: ["violet"], Component: Cafe },
   { id: "kitty-count", title: "Count Friends", emoji: "🐱", color: "bg-[#e5736b]", profiles: ["violet"], Component: KittyCount },

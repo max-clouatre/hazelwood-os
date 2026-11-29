@@ -36,6 +36,7 @@ const TESTS = [
   { name: "cloheart-care", file: "cloheart-care.js", fast: false, what: "Cloheart Pets: play, bath, nap, tricks, bond, style, themes, old saves, no voice" },
   { name: "pets-yard", file: "pets-yard.js", fast: false, what: "Cloheart Pets: the Yard scene, butterflies, care in the yard, remembered" },
   { name: "pets-lab", file: "pets-lab.js", fast: false, what: "Pets preview lab: ink-studio splat pets beside the live PS1 pets, lazy load, fallbacks, licence" },
+  { name: "hollowhatch", file: "hollowhatch.js", fast: false, what: "Hollowhatch: hatch, shape, parts, explore, berries, Pip, fps, layouts, no-WebGL screen (full playthrough: tests/tools/hollowhatch-sim.js)" },
   { name: "catch-flow", file: "catch-flow.js", fast: false, what: "starter, explore, throw, catch, reveal" },
   { name: "progression", file: "progression.js", fast: false, what: "evolution branches, badges, goals, berry guide, eggs" },
   { name: "color-by-number", file: "color-by-number.js", fast: false, what: "Hazel's color-by-number pages complete" },
