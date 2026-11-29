@@ -80,3 +80,7 @@ Add new entries the moment they arrive (`/log-feedback`).
 
 ## 2026-11-27: Hazel's Cafe request
 - Max: "hazel wants her own cafe also, little more advanced". Status: 🟡 built on a branch [B-33], shipped to main; awaiting Hazel's play-test. Max on asking: "the answer has always been yes to that question, come on" (ship finished kids-app work to main without asking).
+
+## 2026-11-29: Hollowhatch first try
+- "tried it! looked like 30fps. was fun!" ✅ [B-34] Hollowhatch runs at about 30 fps on the Tab A.
+- "I'm kinda over the low poly look though but I don't have any better ideas right now." ⏳ [B-34] Look to be replaced; a render-style playground is being built to pick a new one. Don't restyle Hollowhatch until he picks.
