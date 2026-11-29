@@ -2,6 +2,13 @@
 
 Verification column: **F** = fast e2e suite passed, **S** = slow suite passed, **B** = built only, **-** = not run.
 
+## 2026-11-29: Hollowhatch in the Storybook look
+- Max played Hollowhatch on the Tab A (about 30 fps, fun) but was tired of the low-poly look, tried the looks in the Grove Render Garden and picked **Storybook Grove**. Hollowhatch is now drawn that way; gameplay and saves are unchanged.
+- **Look:** three-band toon light (shadow, mid, lit) from a sky-and-ground light plus a warm sun, and a dark ink outline round every shape (the "inverted hull" trick: a back-face twin of each mesh pushed out along smoothed normals, so boxes get unbroken lines). The lawn tiles have no ink between them. Warm paper sky in the hollow. The hatchling body is rounder (more faces, smooth normals worked out from its shape) and small spheres have more faces. No pixel snapping or palette dither any more.
+- **Speed:** the game now draws at the screen's own size instead of a pixel-art size, with smooth edges. It watches its own frame rate: when the average drops below 24 fps it steps the render size down (Sharp 100%, Standard 80%, Light 65%, Featherweight 50% of the screen) and keeps the ink lines the same width on screen. Large screens start at Standard. The fps label stays in the corner.
+- Code: `activities/hollowhatch/toon.ts` (toon gradient, outline normals and the ink material) and `activities/hollowhatch/story.ts` (the stage with automatic quality steps) are new; `scene.ts`, `creature.ts` and `Hollowhatch.tsx` switched over. The shared pixel engine is untouched, so Cloheart Pets and the Pixel meadow look the same.
+- Verification: **B** (built and typechecked). The jsdom playthrough now adds checks that box outline normals have no gaps, that 200 random hatchlings get one clean outline per shape with smooth body normals, and that the stage keeps full quality at a steady 30 fps and steps down at 20 fps to a 50% floor; all checks pass. The e2e test was not run (no browser in the build session). Not verified: how the new look reads and what fps it holds on the real tablet.
+
 ## 2026-11-29: Hollowhatch
 - New activity for both girls, **Hollowhatch 🥚**: an original low-poly 3D creature maker (three.js, the same PS1-style engine as the Pixel meadow and Cloheart Pets, loaded only when the card opens). Each girl raises her own hatchling; her sister's lives next door.
 - **Hatch:** tap a seed-egg four times to crack it open (+1 star).

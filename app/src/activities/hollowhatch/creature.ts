@@ -1,4 +1,4 @@
-// A hatchling as a low-poly mesh, built in code from its CreatureSpec. The body is a sphere pushed out by six squish handles;
+// A hatchling as a soft storybook mesh, built in code from its CreatureSpec. The body is a sphere pushed out by six squish handles;
 // parts sit on the body's surface at a direction, so reshaping the body keeps every part stuck on.
 import type * as T from "three";
 import type { TH } from "../../wilds/pixel/engine";
@@ -39,14 +39,14 @@ export interface Hatchling {
   dispose(): void;
 }
 
-/** Build a hatchling. `mat(hex)` gives a cached PS1-style material for a colour. */
+/** Build a hatchling. `mat(hex)` gives a cached toon material for a colour. */
 export function buildHatchling(THREE: TH, spec: CreatureSpec, mat: (hex: string, vc?: boolean) => T.Material): Hatchling {
   const { Group, Mesh, SphereGeometry, BoxGeometry, ConeGeometry, CylinderGeometry, TorusGeometry, Matrix4, Quaternion, Vector3, BufferAttribute } = THREE;
   const r = spec.body.radii; const col = colorOf(spec.body.color);
   const group = new Group(); const pivot = new Group(); group.add(pivot); // pivot carries squash and dance moves
   const S = HOLLOWHATCH_TUNING.sizeScale[spec.size] ?? 1;
   // ---- body: a low-poly sphere, deformed, with face colours for the pattern
-  const geo = new SphereGeometry(1, 12, 9).toNonIndexed(); const pos = geo.attributes.position; const n = pos.count;
+  const geo = new SphereGeometry(1, 22, 16).toNonIndexed(); const pos = geo.attributes.position; const n = pos.count;
   const colors = new Float32Array(n * 3); const base = new THREE.Color(col.hex), acc = new THREE.Color(spec.body.pattern === "stars" ? "#fff3a6" : col.accent), tmp = new THREE.Color();
   for (let f = 0; f < n; f += 3) {
     const c: V3 = [0, 0, 0];
@@ -60,8 +60,9 @@ export function buildHatchling(THREE: TH, spec: CreatureSpec, mat: (hex: string,
     tmp.copy(on ? acc : base); if (belly && !on) tmp.lerp(new THREE.Color("#ffffff"), 0.35);
     for (let k = 0; k < 3; k++) { colors[(f + k) * 3] = tmp.r; colors[(f + k) * 3 + 1] = tmp.g; colors[(f + k) * 3 + 2] = tmp.b; }
   }
-  for (let i = 0; i < n; i++) { const d: V3 = [pos.getX(i), pos.getY(i), pos.getZ(i)]; const p = surfaceAt(r, d); pos.setXYZ(i, p[0], p[1], p[2]); }
-  geo.setAttribute("color", new BufferAttribute(colors, 3)); geo.computeVertexNormals();
+  const nrm = geo.attributes.normal;
+  for (let i = 0; i < n; i++) { const d: V3 = [pos.getX(i), pos.getY(i), pos.getZ(i)]; const p = surfaceAt(r, d); pos.setXYZ(i, p[0], p[1], p[2]); const q = normalAt(r, d); nrm.setXYZ(i, q[0], q[1], q[2]); }
+  geo.setAttribute("color", new BufferAttribute(colors, 3)); nrm.needsUpdate = true; // smooth normals from the shape itself, so the toon light bands softly
   const body = new Mesh(geo, mat("#ffffff", true)); pivot.add(body);
 
   // ---- parts
@@ -79,17 +80,17 @@ export function buildHatchling(THREE: TH, spec: CreatureSpec, mat: (hex: string,
     const pg = new Group(); pg.position.set(p[0], p[1], p[2]); pg.userData.idx = idx; pivot.add(pg); partMeshes.push(pg);
     const face = () => { m4.lookAt(new Vector3(nn[0], nn[1], nn[2]), zero, up); q.setFromRotationMatrix(m4); pg.quaternion.copy(q); }; // local +z points out of the body
     switch (def.id) {
-      case "eye-round": face(); part(new SphereGeometry(0.2 * s, 7, 5), "#ffffff", 0, 0, 0.04, pg); part(new SphereGeometry(0.11 * s, 6, 4), INK, 0, -0.01, 0.15 * s, pg); part(new BoxGeometry(0.05 * s, 0.05 * s, 0.05 * s), "#ffffff", 0.04 * s, 0.05 * s, 0.24 * s, pg); break;
-      case "eye-sleepy": face(); part(new SphereGeometry(0.19 * s, 7, 5), "#ffffff", 0, 0, 0.03, pg).scale.set(1, 0.75, 1); part(new SphereGeometry(0.1 * s, 6, 4), INK, 0, -0.04 * s, 0.14 * s, pg); part(new BoxGeometry(0.42 * s, 0.13 * s, 0.3 * s), dark, 0, 0.1 * s, 0.06, pg); break;
-      case "eye-sparkle": face(); part(new SphereGeometry(0.22 * s, 7, 5), "#ffffff", 0, 0, 0.04, pg); part(new SphereGeometry(0.14 * s, 6, 5), "#3a2f7a", 0, -0.02, 0.14 * s, pg); part(new BoxGeometry(0.07 * s, 0.07 * s, 0.05 * s), "#ffffff", 0.05 * s, 0.06 * s, 0.27 * s, pg); part(new BoxGeometry(0.04 * s, 0.04 * s, 0.04 * s), "#ffffff", -0.05 * s, -0.06 * s, 0.27 * s, pg); break;
+      case "eye-round": face(); part(new SphereGeometry(0.2 * s, 10, 8), "#ffffff", 0, 0, 0.04, pg); part(new SphereGeometry(0.11 * s, 9, 6), INK, 0, -0.01, 0.15 * s, pg); part(new BoxGeometry(0.05 * s, 0.05 * s, 0.05 * s), "#ffffff", 0.04 * s, 0.05 * s, 0.24 * s, pg); break;
+      case "eye-sleepy": face(); part(new SphereGeometry(0.19 * s, 10, 8), "#ffffff", 0, 0, 0.03, pg).scale.set(1, 0.75, 1); part(new SphereGeometry(0.1 * s, 9, 6), INK, 0, -0.04 * s, 0.14 * s, pg); part(new BoxGeometry(0.42 * s, 0.13 * s, 0.3 * s), dark, 0, 0.1 * s, 0.06, pg); break;
+      case "eye-sparkle": face(); part(new SphereGeometry(0.22 * s, 10, 8), "#ffffff", 0, 0, 0.04, pg); part(new SphereGeometry(0.14 * s, 9, 8), "#3a2f7a", 0, -0.02, 0.14 * s, pg); part(new BoxGeometry(0.07 * s, 0.07 * s, 0.05 * s), "#ffffff", 0.05 * s, 0.06 * s, 0.27 * s, pg); part(new BoxGeometry(0.04 * s, 0.04 * s, 0.04 * s), "#ffffff", -0.05 * s, -0.06 * s, 0.27 * s, pg); break;
       case "mouth-smile": { face(); const t = part(new TorusGeometry(0.17 * s, 0.045 * s, 3, 7, Math.PI), INK, 0, 0.03, 0.02, pg); t.rotation.z = Math.PI; break; }
       case "mouth-beak": { face(); const c = part(new ConeGeometry(0.15 * s, 0.34 * s, 4), "#f5a623", 0, 0, 0.14 * s, pg); c.rotation.x = Math.PI / 2; break; }
       case "mouth-teeth": face(); part(new BoxGeometry(0.3 * s, 0.07 * s, 0.06), INK, 0, 0.04, 0.02, pg); part(new BoxGeometry(0.08 * s, 0.12 * s, 0.05), "#ffffff", -0.045 * s, -0.04 * s, 0.04, pg); part(new BoxGeometry(0.08 * s, 0.12 * s, 0.05), "#ffffff", 0.045 * s, -0.04 * s, 0.04, pg); break;
-      case "ear-round": { const e = new Group(); pg.add(e); ears.push(e); e.rotation.z = -sx * 0.35; part(new SphereGeometry(0.26 * s, 7, 5), col.hex, 0, 0.12 * s, 0, e).scale.set(1, 1, 0.45); part(new SphereGeometry(0.15 * s, 6, 4), "#ffc2d4", 0, 0.12 * s, 0.07 * s, e).scale.set(1, 1, 0.4); break; }
-      case "ear-long": { const e = new Group(); pg.add(e); ears.push(e); e.rotation.z = -sx * 0.22; part(new SphereGeometry(1, 6, 5), col.hex, 0, 0.42 * s, 0, e).scale.set(0.13 * s, 0.48 * s, 0.07 * s); part(new SphereGeometry(1, 5, 4), "#ffc2d4", 0, 0.42 * s, 0.04 * s, e).scale.set(0.07 * s, 0.36 * s, 0.04 * s); break; }
-      case "ear-feeler": { const e = new Group(); pg.add(e); ears.push(e); e.rotation.z = -sx * 0.3; part(new CylinderGeometry(0.025 * s, 0.03 * s, 0.5 * s, 4), INK, 0, 0.25 * s, 0, e); part(new SphereGeometry(0.09 * s, 6, 4), accent, 0, 0.52 * s, 0, e); break; }
+      case "ear-round": { const e = new Group(); pg.add(e); ears.push(e); e.rotation.z = -sx * 0.35; part(new SphereGeometry(0.26 * s, 10, 8), col.hex, 0, 0.12 * s, 0, e).scale.set(1, 1, 0.45); part(new SphereGeometry(0.15 * s, 9, 6), "#ffc2d4", 0, 0.12 * s, 0.07 * s, e).scale.set(1, 1, 0.4); break; }
+      case "ear-long": { const e = new Group(); pg.add(e); ears.push(e); e.rotation.z = -sx * 0.22; part(new SphereGeometry(1, 9, 8), col.hex, 0, 0.42 * s, 0, e).scale.set(0.13 * s, 0.48 * s, 0.07 * s); part(new SphereGeometry(1, 8, 6), "#ffc2d4", 0, 0.42 * s, 0.04 * s, e).scale.set(0.07 * s, 0.36 * s, 0.04 * s); break; }
+      case "ear-feeler": { const e = new Group(); pg.add(e); ears.push(e); e.rotation.z = -sx * 0.3; part(new CylinderGeometry(0.025 * s, 0.03 * s, 0.5 * s, 4), INK, 0, 0.25 * s, 0, e); part(new SphereGeometry(0.09 * s, 9, 6), accent, 0, 0.52 * s, 0, e); break; }
       case "feet-stubby": legLift = Math.max(legLift, 0.08 * s); part(new BoxGeometry(0.3 * s, 0.14 * s, 0.38 * s), dark, 0, -0.04 * s, 0.06 * s, pg); legs.push(pg); break;
-      case "feet-hoppy": legLift = Math.max(legLift, 0.1 * s); part(new SphereGeometry(1, 6, 4), dark, 0, -0.05 * s, 0.14 * s, pg).scale.set(0.17 * s, 0.09 * s, 0.34 * s); legs.push(pg); break;
+      case "feet-hoppy": legLift = Math.max(legLift, 0.1 * s); part(new SphereGeometry(1, 9, 6), dark, 0, -0.05 * s, 0.14 * s, pg).scale.set(0.17 * s, 0.09 * s, 0.34 * s); legs.push(pg); break;
       case "legs-long": { legLift = Math.max(legLift, 0.62 * s); const L = new Group(); pg.add(L); legs.push(L); part(new CylinderGeometry(0.07 * s, 0.06 * s, 0.7 * s, 5), dark, 0, -0.35 * s, 0, L); part(new BoxGeometry(0.22 * s, 0.09 * s, 0.3 * s), dark, 0, -0.7 * s, 0.05 * s, L); break; }
       case "fin-side": { face(); const f = new Group(); pg.add(f); fins.push(f); const c = part(new ConeGeometry(0.24 * s, 0.5 * s, 3), accent, 0, 0, 0.2 * s, f); c.rotation.x = Math.PI / 2; c.scale.set(1, 1, 0.3); break; }
       case "fin-back": { face(); const f = new Group(); pg.add(f); fins.push(f); const c = part(new ConeGeometry(0.28 * s, 0.5 * s, 3), accent, 0, 0, 0.2 * s, f); c.rotation.x = Math.PI / 2; c.scale.set(0.3, 1, 1); break; }
@@ -138,11 +139,11 @@ export function buildCritter(THREE: TH, id: "pip" | "bramble" | "lull", color: s
   const { Group, Mesh, SphereGeometry, BoxGeometry, ConeGeometry } = THREE;
   const group = new Group(); const pivot = new Group(); group.add(pivot); const geos: T.BufferGeometry[] = [];
   const part = (geo: T.BufferGeometry, hex: string, x: number, y: number, z: number, m?: T.Material) => { geos.push(geo); const o = new Mesh(geo, m ?? mat(hex)); o.position.set(x, y, z); pivot.add(o); return o; };
-  const eyes = (y: number, z: number, w: number) => [-1, 1].forEach((s) => { part(new SphereGeometry(0.09, 6, 4), INK, s * w, y, z); part(new BoxGeometry(0.04, 0.04, 0.04), "#ffffff", s * w + 0.03, y + 0.04, z + 0.07); });
+  const eyes = (y: number, z: number, w: number) => [-1, 1].forEach((s) => { part(new SphereGeometry(0.09, 9, 6), INK, s * w, y, z); part(new BoxGeometry(0.04, 0.04, 0.04), "#ffffff", s * w + 0.03, y + 0.04, z + 0.07); });
   const wings: T.Mesh[] = []; let baseY = 0, height = 1;
-  if (id === "pip") { baseY = 0.42; part(new SphereGeometry(0.42, 9, 7), color, 0, 0, 0); eyes(0.08, 0.36, 0.15); part(new SphereGeometry(0.07, 5, 4), "#ff6f91", -0.24, -0.04, 0.31); part(new SphereGeometry(0.07, 5, 4), "#ff6f91", 0.24, -0.04, 0.31); for (const [x, z] of [[-0.12, 0.05], [0.08, -0.08], [0, 0.12]]) part(new SphereGeometry(0.09, 5, 4), "#ffffff", x, 0.42, z); height = 1.0; }
-  if (id === "bramble") { baseY = 0.38; part(new SphereGeometry(0.4, 9, 7), color, 0, 0, 0).scale.set(1.1, 0.9, 1); eyes(0.08, 0.35, 0.14); part(new SphereGeometry(0.07, 5, 4), INK, 0, -0.02, 0.43); for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI - Math.PI / 2; const c = part(new ConeGeometry(0.11, 0.32, 4), i % 2 ? "#4f9a5f" : "#6cc24a", Math.sin(a) * 0.32, 0.25 + Math.cos(a) * 0.1, -0.2); c.rotation.x = -0.9; c.rotation.z = -Math.sin(a) * 0.8; } for (const s of [-1, 1]) part(new BoxGeometry(0.14, 0.1, 0.2), "#7a4f2a", s * 0.2, -0.36, 0.08); height = 1.0; }
-  if (id === "lull") { baseY = 1.1; part(new SphereGeometry(0.24, 8, 6), color, 0, 0, 0, glow(color)); eyes(0.05, 0.2, 0.09); for (const s of [-1, 1]) { const w = part(new BoxGeometry(0.5, 0.03, 0.36), "#e8f6ff", s * 0.32, 0.06, -0.04, glow("#e8f6ff")); wings.push(w); } part(new SphereGeometry(0.05, 5, 4), "#fff3a6", 0.1, 0.32, 0.04); part(new SphereGeometry(0.05, 5, 4), "#fff3a6", -0.1, 0.32, 0.04); height = 1.7; }
+  if (id === "pip") { baseY = 0.42; part(new SphereGeometry(0.42, 14, 10), color, 0, 0, 0); eyes(0.08, 0.36, 0.15); part(new SphereGeometry(0.07, 8, 6), "#ff6f91", -0.24, -0.04, 0.31); part(new SphereGeometry(0.07, 8, 6), "#ff6f91", 0.24, -0.04, 0.31); for (const [x, z] of [[-0.12, 0.05], [0.08, -0.08], [0, 0.12]]) part(new SphereGeometry(0.09, 8, 6), "#ffffff", x, 0.42, z); height = 1.0; }
+  if (id === "bramble") { baseY = 0.38; part(new SphereGeometry(0.4, 14, 10), color, 0, 0, 0).scale.set(1.1, 0.9, 1); eyes(0.08, 0.35, 0.14); part(new SphereGeometry(0.07, 8, 6), INK, 0, -0.02, 0.43); for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI - Math.PI / 2; const c = part(new ConeGeometry(0.11, 0.32, 4), i % 2 ? "#4f9a5f" : "#6cc24a", Math.sin(a) * 0.32, 0.25 + Math.cos(a) * 0.1, -0.2); c.rotation.x = -0.9; c.rotation.z = -Math.sin(a) * 0.8; } for (const s of [-1, 1]) part(new BoxGeometry(0.14, 0.1, 0.2), "#7a4f2a", s * 0.2, -0.36, 0.08); height = 1.0; }
+  if (id === "lull") { baseY = 1.1; part(new SphereGeometry(0.24, 12, 9), color, 0, 0, 0, glow(color)); eyes(0.05, 0.2, 0.09); for (const s of [-1, 1]) { const w = part(new BoxGeometry(0.5, 0.03, 0.36), "#e8f6ff", s * 0.32, 0.06, -0.04, glow("#e8f6ff")); wings.push(w); } part(new SphereGeometry(0.05, 8, 6), "#fff3a6", 0.1, 0.32, 0.04); part(new SphereGeometry(0.05, 8, 6), "#fff3a6", -0.1, 0.32, 0.04); height = 1.7; }
   pivot.position.y = baseY;
   let t = Math.random() * 6, move: { k: Move | "happy" | "note"; t: number; dur: number } | null = null;
   return {

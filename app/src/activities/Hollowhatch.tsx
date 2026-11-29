@@ -44,9 +44,9 @@ export default function Hollowhatch({ profile }: ActivityProps) {
       try {
         const THREE = await import("three"); const { createGame } = await import("./hollowhatch/scene");
         if (dead || !box.current) return; const el = box.current;
-        canvas = document.createElement("canvas"); canvas.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block";
+        canvas = document.createElement("canvas"); canvas.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;display:block";
         el.insertBefore(canvas, el.firstChild);
-        const dims = () => { const r = el.getBoundingClientRect(); const ps = Math.max(2, Math.round(Math.max(r.width, r.height) / 330)); return [Math.floor(r.width / ps), Math.floor(r.height / ps)]; };
+        const dims = () => { const r = el.getBoundingClientRect(); return [Math.floor(r.width), Math.floor(r.height)]; }; // the stage picks its own render scale
         const [w0, h0] = dims();
         const g = createGame(THREE, canvas, w0, h0, {
           spec: saveRef.current.creature ?? freshCreature("Mimi"), sister,

@@ -23,7 +23,7 @@ const path = require('path');
     ok(`${label}: adding fins saves`, (await save(p)).creature.parts.some((x) => x.id === 'fin-side'));
     await p.getByTestId('hh-done').click(); await p.waitForTimeout(2500);
     const st = await p.evaluate(() => window.__hollow.stats());
-    ok(`${label}: Dewdrop Hollow renders (${st.w}x${st.h} pixels, ${st.fps} fps, ${st.draws} draws)`, st.mode === 'world' && st.w > 100 && st.w <= 420 && st.fps >= 10);
+    ok(`${label}: Dewdrop Hollow renders (${st.w}x${st.h} pixels, ${st.fps} fps, ${st.draws} draws)`, st.mode === 'world' && st.w > 100 && st.fps >= 10);
     await p.screenshot({ path: `${OUT}/shots/hollowhatch-world-${label}.png` });
     // tap the grass: the hatchling walks
     const box = await p.getByTestId('hh-view').boundingBox(); await p.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.6); await p.waitForTimeout(1500);

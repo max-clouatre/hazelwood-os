@@ -1,7 +1,8 @@
 // Hollowhatch in 3D: one canvas, one renderer, two places. The Hatchery (shape your hatchling on a mossy stump) and
-// Dewdrop Hollow (a long garden strip under the old hazel tree). Same PS1-style pixel look as Cloheart Pets.
+// Dewdrop Hollow (a long garden strip under the old hazel tree). Drawn in the Storybook look: toon light and ink outlines.
 import type * as T from "three";
-import { Stage } from "../../wilds/pixel/engine";
+import { StoryStage } from "./story";
+import { makeInk, toonGradient } from "./toon";
 import type { TH } from "../../wilds/pixel/engine";
 import { BERRIES, clampRadius, CRITTERS, HOLLOWHATCH_TUNING, partById, WORLD } from "./data";
 import type { Ability, CreatureSpec, CritterId, Handle, Move } from "./data";
@@ -22,7 +23,7 @@ export interface Game {
   handleDown(h: Handle, cx: number, cy: number): void; setHandleEls(els: Partial<Record<Handle, HTMLElement | null>>): void; setTagEl(el: HTMLElement | null): void;
   critterAct(id: CritterId, m: Move | "happy" | "note"): void; hatchlingAct(m: Move | "happy"): void; celebrate(): void;
   resize(w: number, h: number): void; setActive(on: boolean): void;
-  stats(): { fps: number; w: number; h: number; mode: Mode; x: number; z: number; swim: boolean; near: CritterId | null; berries: number; draws: number; parts: number; yaw: number };
+  stats(): { fps: number; w: number; h: number; quality: number; outlines: number; mode: Mode; x: number; z: number; swim: boolean; near: CritterId | null; berries: number; draws: number; parts: number; yaw: number };
   screenOf(x: number, y: number, z: number): { x: number; y: number };
   dispose(): void;
 }
@@ -30,19 +31,21 @@ export interface Game {
 const HANDLE_DIRS: Record<Handle, [number, number, number]> = { top: [0, 1, 0], bottom: [0, -1, 0], front: [0, 0, 1], back: [0, 0, -1], side: [1, 0, 0], belly: [0, -0.6, 0.8] };
 
 export function createGame(THREE: TH, canvas: HTMLCanvasElement, w: number, h: number, o: GameOpts): Game {
-  const stage = new Stage(THREE, canvas, w, h, { palette: true, outline: false, dither: true }, { levels: 32 }); stage.renderer.info.autoReset = false;
-  const scene = stage.scene; const skyWorld = new THREE.Color("#9ed8f0"), skyHatch = new THREE.Color("#3b5a45"); scene.background = skyWorld.clone();
-  scene.add(new THREE.AmbientLight(0xffffff, 0.95)); const sun = new THREE.DirectionalLight(0xfff0d8, 1.45); sun.position.set(4, 9, 7); scene.add(sun);
+  const stage = new StoryStage(THREE, canvas, w, h); stage.renderer.info.autoReset = false;
+  const grad = toonGradient(THREE); const ink = makeInk(THREE);
+  const scene = stage.scene; const skyWorld = new THREE.Color("#fbf1dc"), skyHatch = new THREE.Color("#2f4a3a"); scene.background = skyWorld.clone();
+  scene.add(new THREE.HemisphereLight(0xf4fbef, 0x55704a, 1.0)); const sun = new THREE.DirectionalLight(0xfff1dd, 2.8); sun.position.set(4, 9, 7); scene.add(sun);
   const mats = new Map<string, T.Material>();
-  const mat = (hex: string, vc = false) => { const k = hex + (vc ? ":vc" : ""); let m = mats.get(k); if (!m) { m = stage.ps1(new THREE.MeshLambertMaterial({ color: hex, flatShading: true, vertexColors: vc })); mats.set(k, m); } return m; };
-  const glow = (hex: string) => { const k = hex + ":glow"; let m = mats.get(k); if (!m) { m = stage.ps1(new THREE.MeshBasicMaterial({ color: hex })); mats.set(k, m); } return m; };
+  const mat = (hex: string, vc = false) => { const k = hex + (vc ? ":vc" : ""); let m = mats.get(k); if (!m) { m = new THREE.MeshToonMaterial({ color: hex, vertexColors: vc, gradientMap: grad }); mats.set(k, m); } return m; };
+  const glow = (hex: string) => { const k = hex + ":glow"; let m = mats.get(k); if (!m) { m = new THREE.MeshBasicMaterial({ color: hex }); mats.set(k, m); } return m; };
   const geos: T.BufferGeometry[] = [];
   const keep = <G extends T.BufferGeometry>(g: G) => { geos.push(g); return g; };
 
   // ---- static scenery as one instanced mesh of coloured boxes (one draw call for the whole garden)
   type BoxSpec = [number, number, number, number, number, number, string];
-  const buildBoxes = (list: BoxSpec[], parent: T.Object3D) => {
-    const im = new THREE.InstancedMesh(keep(new THREE.BoxGeometry(1, 1, 1)), stage.ps1(new THREE.MeshLambertMaterial({ flatShading: true })), list.length);
+  const boxMat = new THREE.MeshToonMaterial({ gradientMap: grad }); mats.set(":box", boxMat);
+  const buildBoxes = (list: BoxSpec[], parent: T.Object3D, inked = true) => {
+    const im = new THREE.InstancedMesh(keep(new THREE.BoxGeometry(1, 1, 1)), boxMat, list.length); if (!inked) im.userData.noInk = true;
     const d = new THREE.Object3D(), c = new THREE.Color();
     list.forEach(([sx, sy, sz, x, y, z, hex], i) => { d.position.set(x, y, z); d.scale.set(sx, sy, sz); d.updateMatrix(); im.setMatrixAt(i, d.matrix); im.setColorAt(i, c.set(hex)); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; parent.add(im); return im;
@@ -52,7 +55,8 @@ export function createGame(THREE: TH, canvas: HTMLCanvasElement, w: number, h: n
   // ======== Dewdrop Hollow
   const world = new THREE.Group(); scene.add(world);
   const B: BoxSpec[] = [];
-  for (let x = -6; x <= 30; x++) for (let z = -4; z <= 3; z++) B.push([1, 0.3, 1, x, -0.15, z, (x + z) % 2 ? "#7fcf5a" : "#72c24f"]);
+  const G: BoxSpec[] = []; for (let x = -6; x <= 30; x++) for (let z = -4; z <= 3; z++) G.push([1, 0.3, 1, x, -0.15, z, (x + z) % 2 ? "#8fd36a" : "#86cc62"]);
+  buildBoxes(G, world, false); // the lawn: no ink between tiles
   for (let x = -6; x <= 30; x += 2) B.push([2, 0.6, 0.5, x + 0.5, -0.45, 3.75, "#8a5a2e"], [2, 0.3, 0.5, x + 0.5, -0.9, 3.75, "#6b4322"]);           // soil edge (cutaway)
   for (let x = -6; x <= 30; x += 1.5) { const hgt = 1.1 + ((x * 7) % 3) * 0.25; B.push([1.6, hgt, 1, x, hgt / 2, -4.2, x % 3 ? "#3f9a4c" : "#4fae58"]); }  // back hedge
   // the old hazel tree with its hollow, and a cosy nest
@@ -97,20 +101,23 @@ export function createGame(THREE: TH, canvas: HTMLCanvasElement, w: number, h: n
   // ======== the Hatchery: a mossy stump in a ring of ferns, lit warm
   const hatch = new THREE.Group(); hatch.visible = false; scene.add(hatch);
   const HB: BoxSpec[] = [];
-  for (let x = -5; x <= 5; x++) for (let z = -5; z <= 5; z++) if (x * x + z * z < 30) HB.push([1, 0.3, 1, x, -0.65, z, (x + z) % 2 ? "#4f8a4a" : "#477e43"]);
+  const HG: BoxSpec[] = []; for (let x = -5; x <= 5; x++) for (let z = -5; z <= 5; z++) if (x * x + z * z < 30) HG.push([1, 0.3, 1, x, -0.65, z, (x + z) % 2 ? "#4f8a4a" : "#477e43"]);
+  buildBoxes(HG, hatch, false);
   for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; const r = 3.6 + (i % 3) * 0.4; HB.push([0.5, 1.4 + (i % 4) * 0.3, 0.5, Math.cos(a) * r, 0.2, Math.sin(a) * r - 0.6, i % 2 ? "#6cc24a" : "#58b048"]); }
   buildBoxes(HB, hatch);
   mesh(new THREE.CylinderGeometry(1.5, 1.7, 0.6, 10), "#8a5a2e", 0, -0.32, 0, hatch); mesh(new THREE.CylinderGeometry(1.42, 1.42, 0.06, 10), "#7fcf5a", 0, 0.0, 0, hatch);
 
+  ink.add(world); ink.add(hatch); // outline everything built so far (hatchlings get theirs as they're built)
+
   // ---- the player's hatchling (and the sister's, next door)
-  let spec = o.spec; let ht: Hatchling = buildHatchling(THREE, spec, mat); let dirty = false;
+  let spec = o.spec; let ht: Hatchling = buildHatchling(THREE, spec, mat); ink.add(ht.group); let dirty = false;
   let mode: Mode = "world";
   const pet = { x: 0, z: 0.4, heading: 0.4, tx: 0, tz: 0.4, moving: false };
   const attach = () => { (mode === "world" ? world : hatch).add(ht.group); if (mode === "hatchery") { ht.group.position.set(0, 0.03, 0); ht.group.rotation.y = 0; } };
   attach();
-  const rebuild = () => { const parent = ht.group.parent; parent?.remove(ht.group); ht.dispose(); ht = buildHatchling(THREE, spec, mat); attach(); dirty = false; };
+  const rebuild = () => { const parent = ht.group.parent; parent?.remove(ht.group); ht.dispose(); ht = buildHatchling(THREE, spec, mat); ink.add(ht.group); attach(); dirty = false; };
   let sister: Hatchling | null = null; let tagEl: HTMLElement | null = null;
-  const placeSister = (s: CreatureSpec | null) => { if (sister) { world.remove(sister.group); sister.dispose(); sister = null; } if (!s) return; sister = buildHatchling(THREE, s, mat); sister.group.position.set(N.x, 0.05, N.z); sister.group.rotation.y = 0.5; world.add(sister.group); };
+  const placeSister = (s: CreatureSpec | null) => { if (sister) { world.remove(sister.group); sister.dispose(); sister = null; } if (!s) return; sister = buildHatchling(THREE, s, mat); ink.add(sister.group); sister.group.position.set(N.x, 0.05, N.z); sister.group.rotation.y = 0.5; world.add(sister.group); };
   placeSister(o.sister);
 
   // ---- particles: hearts and sparkles
@@ -195,13 +202,13 @@ export function createGame(THREE: TH, canvas: HTMLCanvasElement, w: number, h: n
     for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.life >= p.max) parts.splice(i, 1); }
     for (let i = 0; i < MAXP; i++) { const p = parts[i]; if (!p) { pm.setMatrixAt(i, zero); continue; } const s = p.s * (1 - (p.life / p.max) * 0.6); dmy.position.set(p.x, p.y, p.z); dmy.rotation.set(0, 0, Math.PI / 4); dmy.scale.set(s, s, s); dmy.updateMatrix(); pm.setMatrixAt(i, dmy.matrix); }
     pm.instanceMatrix.needsUpdate = true;
-    stage.render();
+    stage.render(); if (stage.tick(ts)) fit();
     fpsN++; fpsT += dt; if (fpsT >= 1) { fps = Math.round(fpsN / fpsT); fpsN = 0; fpsT = 0; }
   };
   raf = requestAnimationFrame(frame);
 
   /** Fit the view: the engine's own fit zooms far out on tall phones (it keeps a whole island in view); here we only need a strip. */
-  const fit = () => { const halfH = mode === "world" ? 3.4 : 1.55 * (HOLLOWHATCH_TUNING.sizeScale[spec.size] ?? 1); stage.frame(halfH); const a = stage.w / stage.h, c = stage.camera; const hh = a < 1 ? halfH / Math.max(a, 0.55) : halfH; c.left = -hh * a; c.right = hh * a; c.top = hh; c.bottom = -hh; c.updateProjectionMatrix(); };
+  const fit = () => { const halfH = mode === "world" ? 3.4 : 1.55 * (HOLLOWHATCH_TUNING.sizeScale[spec.size] ?? 1); stage.frame(halfH); const a = stage.w / stage.h, c = stage.camera; const hh = a < 1 ? halfH / Math.max(a, 0.55) : halfH; c.left = -hh * a; c.right = hh * a; c.top = hh; c.bottom = -hh; c.updateProjectionMatrix(); ink.setThickness((hh * 2 * 2.6) / stage.cssH); }; // ink about 2.6 screen pixels wide
   const setMode = (m: Mode) => {
     mode = m; world.visible = m === "world"; hatch.visible = m === "hatchery"; (scene.background as T.Color).copy(m === "world" ? skyWorld : skyHatch);
     fit(); attach();
@@ -247,8 +254,8 @@ export function createGame(THREE: TH, canvas: HTMLCanvasElement, w: number, h: n
     celebrate() { celebrateT = 1.6; ht.perform("happy"); },
     resize: (nw, nh) => { stage.resize(nw, nh); fit(); },
     setActive: (on) => { active = on; },
-    stats: () => ({ fps, w: stage.w, h: stage.h, mode, x: pet.x, z: pet.z, swim: inPond(pet.x, pet.z), near, berries: berryAt.filter((v) => v === 0).length, draws: stage.renderer.info.render.calls, parts: spec.parts.length, yaw: yawH }),
+    stats: () => ({ fps, w: stage.w, h: stage.h, quality: stage.level, outlines: (() => { let k = 0; scene.traverse((x) => { if (x.userData.hull) k++; }); return k; })(), mode, x: pet.x, z: pet.z, swim: inPond(pet.x, pet.z), near, berries: berryAt.filter((v) => v === 0).length, draws: stage.renderer.info.render.calls, parts: spec.parts.length, yaw: yawH }),
     screenOf,
-    dispose: () => { cancelAnimationFrame(raf); ht.dispose(); sister?.dispose(); critters.forEach((c) => c.dispose()); geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); stage.dispose(); },
+    dispose: () => { cancelAnimationFrame(raf); ht.dispose(); sister?.dispose(); critters.forEach((c) => c.dispose()); geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); ink.dispose(); grad.dispose(); stage.dispose(); },
   };
 }

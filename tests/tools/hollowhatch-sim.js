@@ -16,7 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await esbuild.build({
     entryPoints: [path.join(__dirname, "hollowhatch/entry.tsx")], bundle: true, platform: "node", format: "cjs", outfile: out, jsx: "automatic", logLevel: "error",
     nodePaths: [path.join(APP, "node_modules")], define: { "process.env.NODE_ENV": '"development"', "import.meta.env.BASE_URL": '"/"' },
-    plugins: [{ name: "fake-engine", setup(b) { b.onResolve({ filter: /wilds\/pixel\/engine$/ }, () => ({ path: path.join(__dirname, "hollowhatch/fake-engine.ts") })); } }],
+    plugins: [{ name: "fake-engine", setup(b) { b.onResolve({ filter: /wilds\/pixel\/engine$/ }, () => ({ path: path.join(__dirname, "hollowhatch/fake-engine.ts") })); b.onResolve({ filter: /^\.\/story$/ }, () => ({ path: path.join(__dirname, "hollowhatch/fake-story.ts") })); } }],
   });
   const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/", pretendToBeVisual: true });
   const w = dom.window;
@@ -39,6 +39,21 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       h.dispose();
     }
     ok(`1500 random hatchlings build with no NaN and a positive height (bad ${bad}, up to ${maxParts} part meshes)`, bad === 0);
+    // Storybook look: outline normals, ink on a whole hatchling, and the stage stepping its quality down when slow
+    { const T3 = HH.THREE; const box = new T3.BoxGeometry(1, 1, 1); const hn = HH.toon.hullNormals(T3, box).array; let fine = true;
+      for (let k = 0; k < hn.length; k += 3) { const l = Math.hypot(hn[k], hn[k + 1], hn[k + 2]); if (!(Math.abs(l - 1) < 1e-4) || Math.abs(Math.abs(hn[k]) - 0.57735) > 1e-3) fine = false; }
+      ok("outline normals: a box's corners all push out on the diagonal, so its ink line has no gaps", fine);
+      let nanHull = 0; const ink = HH.toon.makeInk(T3); const tmat = () => new T3.MeshBasicMaterial();
+      for (let i = 0; i < 200; i++) { const h = HH.creature.buildHatchling(T3, D.surprise("T", 1 + (i % 3), ["eyes", "mouths", "ears", "feet", "fins", "legs"]), tmat); ink.add(h.group); let meshes = 0, hulls = 0;
+        h.group.traverse((o) => { if (o.userData.hull) { hulls++; const a = o.geometry.getAttribute("aHull").array; for (let k = 0; k < a.length; k++) if (!Number.isFinite(a[k])) nanHull++; } else if (o.isMesh) meshes++; });
+        if (hulls !== meshes) nanHull++; const nb = h.body.geometry.attributes.normal.array; for (let k = 0; k < nb.length; k++) if (!Number.isFinite(nb[k])) nanHull++; h.dispose(); }
+      ok("200 random hatchlings: every shape gets one clean outline and smooth body normals", nanHull === 0);
+      const st = new HH.story.StoryStage(T3, document.createElement("canvas"), 1280, 800); const l0 = st.level; let t = 1000;
+      for (let i = 0; i < 300; i++) { t += 33.4; st.tick(t); } const smooth = st.level === l0;
+      for (let i = 0; i < 120; i++) { t += 50; st.tick(t); } const dropped = st.level === l0 + 1 && st.w === Math.floor(1280 * HH.story.STORY_SCALES[st.level]);
+      for (let i = 0; i < 2000; i++) { t += 80; st.tick(t); }
+      ok(`quality: steady 30 fps keeps it sharp, 20 fps steps down one level (to ${st.w}x${st.h} at the floor), never below Featherweight`, smooth && dropped && st.level === HH.story.STORY_SCALES.length - 1 && st.w === 640);
+    }
     ok(`a part dragged on the body lands where the finger is (direction round trip error ${round.toFixed(4)})`, round < 1e-6);
     const s = D.initialSave(); let g = s; g = { ...g, creature: D.freshCreature("A") }; for (let i = 0; i < 9; i++) g = D.gather(g);
     ok("9 berries and no friend: no growth spurt yet", !D.growthReady(g)); g = D.gather({ ...g, friends: ["pip"] });
@@ -127,7 +142,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const inp = q(el, "hh-card-pip").querySelector("input"); const setter = Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, "value").set; setter.call(inp, "Puffy"); inp.dispatchEvent(new w.Event("input", { bubbles: true }));
     ok("Hazel: she names Pip in the Journal and it saves", H().save().names.pip === "Puffy");
     click(byText(q(el, "hh-journal"), /^Done$/));
-    const st = H().stats(); ok(`Hazel: draw calls in the hollow stay low (${st.draws} meshes drawn, target under 140)`, st.draws > 0 && st.draws < 140);
+    const st = H().stats(); ok(`Hazel: draw calls in the hollow stay low (${st.draws} meshes drawn with outlines, target under 200)`, st.draws > 0 && st.draws < 200);
+    ok(`Hazel: the Storybook ink outlines are on (${st.outlines} outlined shapes, quality level ${st.quality})`, st.outlines > 40 && st.quality >= 0 && st.quality <= 3);
     ok("Hazel: the main save was not changed except stars", !("hollow" in HH.getState()));
     m.unmount();
     const m2 = HH.mount("hazel"); await until(() => !!H() && !!q(m2.el, "hh-berries"), 8000);
