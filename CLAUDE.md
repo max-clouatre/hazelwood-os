@@ -75,7 +75,7 @@ Bugs: **reproduce first**, then fix, then add a test that fails without the fix.
 - Every ⭐ from the learning activities feeds the creature game (stars become berries and Star Boost). Keep that link.
 - 3-year-old screens: big targets, voice, no reading required. 7-year-old: short, clear text.
 - The parent gate (math question) and the daily play limit apply to everything. New experimental modes get a switch in the Grown-up area.
-- No Greia name, art, or audio. Art is original: SVG drawn in code. No third-party creature names.
+- No Greia name, art, or audio. Art is original: SVG drawn in code, or paintings from the PC image lab under D-30 (no photos of the girls). No third-party creature names.
 
 **Look.** Flat color, bold ink outlines, hard offset shadows, Fredoka font, palette tokens in `tailwind.config.js`. **No gradients, no glassy translucent cards, no AI-slop look.** Gameplay icons are drawn SVG (`wilds/Icons.tsx`), not emoji (emoji fonts vary by device). Creature art comes from `wilds/Creature.tsx` recipes; adding a species is a data entry in `wilds/species.ts`.
 

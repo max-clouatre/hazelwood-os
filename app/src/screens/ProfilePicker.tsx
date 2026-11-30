@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ParentArea } from "../components/ParentArea";
+import { Pic } from "../components/Pic";
 import { ParentGate } from "../components/ParentGate";
 import { unlockAudio } from "../lib/audio";
 import { say } from "../lib/speech";
@@ -32,7 +33,7 @@ export function ProfilePicker({ onPick }: { onPick: (p: ProfileId) => void }) {
             <button key={id}
               onClick={() => { unlockAudio(); say(`Hi ${p.name}!`); onPick(id); }}
               className={`flex h-72 w-64 flex-col items-center justify-center rounded-[2.5rem] ${p.card} shadow-2xl active:scale-95`}>
-              <span className="emoji anim-bob text-[8rem] leading-none">{p.emoji}</span>
+              <Pic art={`mascots/${id}`} emoji={p.emoji} size="11rem" className="anim-bob" emojiClass="text-[8rem] leading-none" />
               <span className="mt-3 text-5xl font-bold text-white drop-shadow">{p.name}</span>
               <span className="mt-1 text-2xl text-white/90"><span className="emoji">⭐</span> {stars[id]}</span>
             </button>

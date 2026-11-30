@@ -11,7 +11,7 @@ const BASE = (process.env.BASE || "http://localhost:8123").replace(/\/$/, "");
 /** Print a verdict line. The runner counts lines that start with PASS or FAIL. */
 const ok = (label, v) => console.log((v ? "PASS " : "FAIL ") + label);
 
-const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2" };
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2" };
 /** Tiny static file server for a built folder. Resolves { url, close }. */
 function serve(dir, port = 0) {
   return new Promise((resolve) => {

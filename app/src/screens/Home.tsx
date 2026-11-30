@@ -1,5 +1,6 @@
 import { ACTIVITIES } from "../activities/registry";
 import { titleOf } from "../activities/types";
+import { Pic } from "../components/Pic";
 import { TopBar } from "../components/TopBar";
 import { say } from "../lib/speech";
 import { useStore } from "../lib/store";
@@ -27,7 +28,9 @@ export function Home({ profile, onOpen, onHome }: { profile: ProfileId; onOpen: 
             <button key={a.id} onClick={() => { say(titleOf(a, profile)); onOpen(a.id); }}
               style={{ animationDelay: `${i * 60}ms` }}
               className={`anim-pop flex aspect-[4/3] flex-col items-center justify-center rounded-[2rem] ${a.color} p-3 shadow-2xl active:scale-95`}>
-              <span className="emoji flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-4xl sm:h-20 sm:w-20 sm:text-5xl">{a.emoji}</span>
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 sm:h-20 sm:w-20">
+                <Pic art={`cards/${a.id}`} emoji={a.emoji} size="140%" emojiClass="text-4xl sm:text-5xl" className="-translate-y-[12%]" />
+              </span>
               <span className="mt-1 text-center text-xl font-bold leading-tight drop-shadow sm:text-2xl">{titleOf(a, profile)}</span>
             </button>
           ))}

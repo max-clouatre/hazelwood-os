@@ -2,6 +2,12 @@
 
 Verification column: **F** = fast e2e suite passed, **S** = slow suite passed, **B** = built only, **-** = not run.
 
+## 2026-11-30: painted art, wiring and batch 1 plan (branch)
+- The app can now show **painted pictures** from the PC's image lab on the home cards, the "Who is playing?" mascots, Sink or Float and Magnet Mystery. Each one falls back to the emoji until its painting exists. Grown-up area > Pictures switches them off (saved; old saves default to on).
+- Batch 1 is 47 paintings × 2 seeds in one Storybook Grove sticker style. `tools/art/build_prompts.py` writes the lab's prompt file. `tools/art/make_kids_art.py` picks a seed, cleans, trims and shrinks each painting into `app/src/art/` and makes a contact sheet. Plan and licence note: `project/PLAN-ART.md`, D-30.
+- Code: `lib/art.ts`, `components/Pic.tsx`, `paintedArt` in the store, webp added to the offline precache, new test `tests/e2e/painted-art.js` (works with any number of paintings, from 0 to all).
+- Verification: **B** (typechecked and built with 47 placeholder paintings). The new e2e test was **not run**: this sandbox has no Chromium and couldn't download one. No paintings are committed yet.
+
 ## 2026-11-29: Hollowhatch in the Storybook look
 - Max played Hollowhatch on the Tab A (about 30 fps, fun) but was tired of the low-poly look, tried the looks in the Grove Render Garden and picked **Storybook Grove**. Hollowhatch is now drawn that way; gameplay and saves are unchanged.
 - **Look:** three-band toon light (shadow, mid, lit) from a sky-and-ground light plus a warm sun, and a dark ink outline round every shape (the "inverted hull" trick: a back-face twin of each mesh pushed out along smoothed normals, so boxes get unbroken lines). The lawn tiles have no ink between them. Warm paper sky in the hollow. The hatchling body is rounder (more faces, smooth normals worked out from its shape) and small spheres have more faces. No pixel snapping or palette dither any more.

@@ -84,3 +84,6 @@ Add new entries the moment they arrive (`/log-feedback`).
 ## 2026-11-29: Hollowhatch first try
 - "tried it! looked like 30fps. was fun!" ✅ [B-34] Hollowhatch runs at about 30 fps on the Tab A.
 - "I'm kinda over the low poly look though but I don't have any better ideas right now." ✅ [B-34] He picked Storybook Grove in the Grove Render Garden ("yeah I like storybook grove as well", then "Restyle Hollowhatch"); restyled 2026-11-29.
+
+## 2026-11-30: painted art request
+- "and can we use the image gen to make better assets for Hazelwood and the girls activities?" 🟡 [B-35] Batch 1 is planned and wired on a branch. It renders on the PC, and Max says yes before the paintings are published.

@@ -5,6 +5,7 @@ import { clearError, lastError } from "../lib/errlog";
 import { BUILD, latestKnown, refreshAppFiles, updateNow, useUpdateInfo } from "../lib/update";
 import type { ProfileId } from "../lib/store";
 import { STICKERS } from "../lib/stickers";
+import { artCount } from "../lib/art";
 
 const PetsPreviewLab = lazy(() => import("../lab/PetsPreviewLab").then((m) => ({ default: m.PetsPreviewLab })));
 const PixelLab = lazy(() => import("../wilds/PixelLab").then((m) => ({ default: m.PixelLab })));
@@ -68,6 +69,12 @@ export function ParentArea({ onClose }: { onClose: () => void }) {
             <span><b>🏘️ Village</b> (beta): build and design a little village in each region; buildings make resources that turn into Glow. Looks best with Pixel meadow on.</span></label>
           <label className="mt-2 flex items-center gap-3 text-lg"><input type="checkbox" className="h-6 w-6" checked={s.wilds.modes.cuddle !== false} onChange={(e) => update((st) => ({ wilds: { ...st.wilds, modes: { ...st.wilds.modes, cuddle: e.target.checked } } }))} />
             <span><b>💗 Cuddle Run</b> (beta): a gentle survivors-style game. Animals come for cuddles, Hazel pets them with her helper friends, and rests when her energy runs out. No fighting at all. Includes a little math and animal facts.</span></label>
+        </section>
+
+        <section className="rounded-2xl bg-white/10 p-4">
+          <h2 className="mb-2 text-xl font-bold">Pictures</h2>
+          <label className="flex items-center gap-3 text-lg"><input type="checkbox" className="h-6 w-6" data-testid="painted-art" checked={s.paintedArt !== false} onChange={(e) => update(() => ({ paintedArt: e.target.checked }))} />
+            <span><b>🎨 Painted pictures</b>: storybook paintings on the home cards, the "Who is playing?" screen, Sink or Float and Magnet Mystery. Off shows the old emoji. This version has {artCount()} paintings.</span></label>
         </section>
 
         <section className="rounded-2xl bg-white/10 p-4">

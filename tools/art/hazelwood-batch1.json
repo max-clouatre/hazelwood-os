@@ -1,0 +1,613 @@
+[
+  {
+    "name": "hw-card-animal-game",
+    "title": "animal-game",
+    "group": "Hazelwood cards",
+    "prompt": "A cheerful green frog mid-leap with its arms out, as if playing a jumping game. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-piano",
+    "title": "piano",
+    "group": "Hazelwood cards",
+    "prompt": "A small wooden toy upright piano with cream keys, three music notes floating above it. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-hollowhatch",
+    "title": "hollowhatch",
+    "group": "Hazelwood cards",
+    "prompt": "A speckled cream egg cracking open, two bright curious eyes and a tiny leaf sprout peeking out of the crack. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-cloheart",
+    "title": "cloheart",
+    "group": "Hazelwood cards",
+    "prompt": "A fluffy puppy and a little kitten cuddled together, a small heart floating above them. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-cafe",
+    "title": "cafe",
+    "group": "Hazelwood cards",
+    "prompt": "A steaming mug of cocoa with a marshmallow and a round cookie leaning on it. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-kitty-count",
+    "title": "kitty-count",
+    "group": "Hazelwood cards",
+    "prompt": "Three small kittens of different colours peeking out of a woven basket. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-letter-pals",
+    "title": "letter-pals",
+    "group": "Hazelwood cards",
+    "prompt": "Three chunky wooden toy blocks stacked like steps, showing the big letters A, B and C, each block with a small smiling face. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-trace-it",
+    "title": "trace-it",
+    "group": "Hazelwood cards",
+    "prompt": "A chunky yellow pencil drawing a dotted swirly line that ends in a little star. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-hazel-cafe",
+    "title": "hazel-cafe",
+    "group": "Hazelwood cards",
+    "prompt": "A tall frosted cupcake with sprinkles and a cherry on a small cake stand. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-hazelwild",
+    "title": "hazelwild",
+    "group": "Hazelwood cards",
+    "prompt": "A small fox kit with leafy ear tufts peeking out of tall meadow grass and wildflowers. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-spelling",
+    "title": "spelling",
+    "group": "Hazelwood cards",
+    "prompt": "A friendly white unicorn with a rainbow mane holding a pencil in its hoof, sparkles around it. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-sink-float",
+    "title": "sink-float",
+    "group": "Hazelwood cards",
+    "prompt": "A yellow rubber duck floating on a small round splash of water, with a little anchor sinking just below the water. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-magnet",
+    "title": "magnet",
+    "group": "Hazelwood cards",
+    "prompt": "A red and silver horseshoe magnet pulling two paper clips and a small bolt toward it. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-color-lab",
+    "title": "color-lab",
+    "group": "Hazelwood cards",
+    "prompt": "Three round glass flasks bubbling with red, yellow and blue liquid. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-coloring",
+    "title": "coloring",
+    "group": "Hazelwood cards",
+    "prompt": "A fan of chunky crayons beside a half-coloured flower drawing. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-sparkle-paint",
+    "title": "sparkle-paint",
+    "group": "Hazelwood cards",
+    "prompt": "A paintbrush swirling a ribbon of rainbow paint with sparkles. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-card-stickers",
+    "title": "stickers",
+    "group": "Hazelwood cards",
+    "prompt": "A wrapped gift box with a big bow and a few star stickers stuck on its side. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-mascot-hazel",
+    "title": "hazel",
+    "group": "Hazelwood mascots",
+    "prompt": "A happy white unicorn with a rainbow mane and a golden horn, sitting and smiling, a flower crown on its head. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-mascot-violet",
+    "title": "violet",
+    "group": "Hazelwood mascots",
+    "prompt": "A happy little kitten with soft lilac and cream fur, sitting and smiling, a small pink bow on one ear. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-apple",
+    "title": "apple",
+    "group": "Hazelwood things",
+    "prompt": "A shiny red apple with one green leaf. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-anchor",
+    "title": "anchor",
+    "group": "Hazelwood things",
+    "prompt": "A heavy dark iron ship anchor. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-rubber-duck",
+    "title": "rubber-duck",
+    "group": "Hazelwood things",
+    "prompt": "A yellow rubber duck toy. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-key",
+    "title": "key",
+    "group": "Hazelwood things",
+    "prompt": "An old brass door key. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-orange",
+    "title": "orange",
+    "group": "Hazelwood things",
+    "prompt": "A round orange with a small green leaf. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-hammer",
+    "title": "hammer",
+    "group": "Hazelwood things",
+    "prompt": "A hammer with a steel head and a wooden handle. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-basketball",
+    "title": "basketball",
+    "group": "Hazelwood things",
+    "prompt": "An orange basketball. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-nut-and-bolt",
+    "title": "nut-and-bolt",
+    "group": "Hazelwood things",
+    "prompt": "A steel bolt with a nut screwed onto it. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-leaf",
+    "title": "leaf",
+    "group": "Hazelwood things",
+    "prompt": "A single green leaf. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-gem",
+    "title": "gem",
+    "group": "Hazelwood things",
+    "prompt": "A sparkling faceted blue gem. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-pencil",
+    "title": "pencil",
+    "group": "Hazelwood things",
+    "prompt": "A yellow wooden pencil with a pink eraser. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-bell",
+    "title": "bell",
+    "group": "Hazelwood things",
+    "prompt": "A small golden brass bell. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-candle",
+    "title": "candle",
+    "group": "Hazelwood things",
+    "prompt": "A short cream wax candle, unlit. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-fork-and-knife",
+    "title": "fork-and-knife",
+    "group": "Hazelwood things",
+    "prompt": "A silver fork and knife crossed. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-balloon",
+    "title": "balloon",
+    "group": "Hazelwood things",
+    "prompt": "A round red balloon on a curly string. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-soccer-ball",
+    "title": "soccer-ball",
+    "group": "Hazelwood things",
+    "prompt": "A black and white soccer ball. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-banana",
+    "title": "banana",
+    "group": "Hazelwood things",
+    "prompt": "A ripe yellow banana. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-lemon",
+    "title": "lemon",
+    "group": "Hazelwood things",
+    "prompt": "A bright yellow lemon. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-carrot",
+    "title": "carrot",
+    "group": "Hazelwood things",
+    "prompt": "An orange carrot with green leafy top. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-potato",
+    "title": "potato",
+    "group": "Hazelwood things",
+    "prompt": "A brown potato. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-egg",
+    "title": "egg",
+    "group": "Hazelwood things",
+    "prompt": "A plain white hen's egg. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-sailboat",
+    "title": "sailboat",
+    "group": "Hazelwood things",
+    "prompt": "A small toy sailboat with a white sail. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-paper-clip",
+    "title": "paper-clip",
+    "group": "Hazelwood things",
+    "prompt": "A silver paper clip. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-wrench",
+    "title": "wrench",
+    "group": "Hazelwood things",
+    "prompt": "A steel wrench. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-steel-gear",
+    "title": "steel-gear",
+    "group": "Hazelwood things",
+    "prompt": "A silver steel gear wheel. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-steel-chain",
+    "title": "steel-chain",
+    "group": "Hazelwood things",
+    "prompt": "A short length of silver steel chain. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-cookie",
+    "title": "cookie",
+    "group": "Hazelwood things",
+    "prompt": "A round chocolate chip cookie. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  },
+  {
+    "name": "hw-thing-magnet",
+    "title": "magnet",
+    "group": "Hazelwood things",
+    "prompt": "A red and silver horseshoe magnet. Style: a children's picture-book sticker illustration. Thick, even, dark plum-black ink outline around every shape. Flat cel-shaded colour in two or three clean tone bands with a soft warm rim light; no gradients, no glossy plastic highlights, no photorealism, no 3D render look. Chunky, rounded, friendly shapes with gentle hand-drawn charm, like a modern botanical storybook. Palette: leaf green, moss, fern, warm orange, apricot, cream, berry pink and sky teal, with dark plum ink. One subject, centered, the whole subject visible with empty margin all around, no ground, no cast shadow, no background scene, no frame, no watermark, no text and no letters anywhere.",
+    "seed": [
+      101,
+      202
+    ],
+    "width": 1024,
+    "height": 1024,
+    "transparent": true
+  }
+]

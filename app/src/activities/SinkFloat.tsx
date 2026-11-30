@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Burst } from "../components/Burst";
+import { Pic } from "../components/Pic";
+import { thingKey } from "../lib/art";
 import { chime, oops, tone } from "../lib/audio";
 import { addStar } from "../lib/store";
 import { cheer, say } from "../lib/speech";
@@ -78,8 +80,9 @@ export default function SinkFloat({ profile }: ActivityProps) {
       <div className="relative h-72 w-full max-w-md overflow-hidden rounded-3xl border-4 border-white/70 bg-sky-200/20">
         <div className="absolute inset-x-0 bottom-0 top-[30%] bg-sky-500/70" />
         <div className="absolute inset-x-0 top-[30%] h-2 bg-sky-200/80" />
-        <span className={`emoji absolute left-1/2 -translate-x-1/2 text-7xl ${answered && item.floats ? "anim-bob" : ""}`}
-          style={{ top: pos, transition: answered ? `top ${item.floats ? 1 : 1.4}s ease-in` : "none" }}>{item.e}</span>
+        <Pic art={thingKey(item.name)} emoji={item.e} size="88px" emojiClass="text-7xl"
+          className={`absolute left-1/2 -translate-x-1/2 ${answered && item.floats ? "anim-bob" : ""}`}
+          style={{ top: pos, transition: answered ? `top ${item.floats ? 1 : 1.4}s ease-in` : "none" }} />
       </div>
 
       {!answered ? (

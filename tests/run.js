@@ -21,6 +21,7 @@ const TESTS = [
   { name: "hazel-cafe", file: "hazel-cafe.js", fast: true, what: "Hazel's Cafe: written orders, ticket check, typing the total, counting change, tips, a day, level unlocks, made drinks, layouts" },
   { name: "music-switching", file: "music-switching.js", fast: true, what: "only one song chain alive; leaving Hazelwild silences it" },
   { name: "landing", file: "landing.js", fast: true, what: "merged landing meadow, crew picker, workers in camp yard and on the map" },
+  { name: "painted-art", file: "painted-art.js", fast: true, what: "painted pictures show where they exist, emoji fallback where not, Grown-up switch" },
   { name: "animal-game", file: "animal-game.js", fast: true, what: "Animal Game: categories, timed shouts, pause, skip, stars" },
   { name: "piano", file: "piano.js", fast: false, what: "Piano: free play, lessons, songs (follow, play along, listen), My Songs" },
   { name: "narrator", file: "narrator.js", fast: true, what: "Hazelwild narrator is off by default; the button toggles it" },

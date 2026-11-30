@@ -34,6 +34,7 @@ interface State {
   sound: boolean;
   music: boolean; // background music on/off (sound must also be on)
   hazelCafe: HazelCafeSave; // Hazel's Cafe progress (added 2026-11-27; older saves get the default)
+  paintedArt: boolean; // painted Storybook Grove pictures instead of emoji where they exist (added 2026-11-30; default on)
 }
 
 const KEY = "hwos:v1"; // same key as before: older saves load and fill in new fields
@@ -55,6 +56,7 @@ const initial: State = {
   sound: true,
   music: true,
   hazelCafe: initialHazelCafe,
+  paintedArt: true,
 };
 
 function load(): State {

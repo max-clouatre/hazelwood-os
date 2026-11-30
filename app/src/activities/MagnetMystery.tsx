@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Burst } from "../components/Burst";
+import { Pic } from "../components/Pic";
+import { thingKey } from "../lib/art";
 import { chime, oops, tone } from "../lib/audio";
 import { cheer, say } from "../lib/speech";
 import { addStar } from "../lib/store";
 import { shuffle } from "../lib/util";
 import type { ActivityProps } from "./types";
 
-interface Item { e: string; name: string; sticks: boolean; why: string }
+interface Item { e: string; name: string; sticks: boolean; why: string; art?: string } // art: thing name when it differs (lib/art.ts)
 // Emoji limited to older Unicode releases so they draw on Android 11.
 const ITEMS: Item[] = [
   { e: "📎", name: "paper clip", sticks: true, why: "Paper clips are made of steel, and steel has iron in it. Magnets pull on iron." },
@@ -14,7 +16,7 @@ const ITEMS: Item[] = [
   { e: "🔧", name: "wrench", sticks: true, why: "A wrench is steel, and steel has iron in it." },
   { e: "🍃", name: "leaf", sticks: false, why: "Leaves have no iron, so nothing happens." },
   { e: "🔩", name: "nut and bolt", sticks: true, why: "Steel nuts and bolts have iron in them, so the magnet grabs them." },
-  { e: "✏️", name: "wooden pencil", sticks: false, why: "Wood is not magnetic." },
+  { e: "✏️", name: "wooden pencil", art: "pencil", sticks: false, why: "Wood is not magnetic." },
   { e: "⚙️", name: "steel gear", sticks: true, why: "Steel has iron in it, so a magnet pulls on it." },
   { e: "🦆", name: "rubber duck", sticks: false, why: "Rubber and plastic are not magnetic." },
   { e: "🔨", name: "hammer", sticks: true, why: "The head of a hammer is steel, so the magnet sticks to it." },
@@ -72,8 +74,8 @@ export default function MagnetMystery({ profile }: ActivityProps) {
       </p>
 
       <div className="relative flex h-56 w-full max-w-md items-center justify-center overflow-hidden rounded-3xl border-4 border-white/70 bg-white/10">
-        <span className="emoji absolute text-8xl transition-transform duration-700 ease-in" style={{ transform: `translateX(calc(-4rem + ${itemX}))` }}>{item.e}</span>
-        <span className="emoji absolute text-8xl transition-transform duration-700 ease-in" style={{ transform: `translateX(${magnetX})` }}>🧲</span>
+        <Pic art={thingKey(item.art ?? item.name)} emoji={item.e} size="7rem" emojiClass="text-8xl" className="absolute transition-transform duration-700 ease-in" style={{ transform: `translateX(calc(-4rem + ${itemX}))` }} />
+        <Pic art="things/magnet" emoji="🧲" size="7rem" emojiClass="text-8xl" className="absolute transition-transform duration-700 ease-in" style={{ transform: `translateX(${magnetX})` }} />
       </div>
 
       {!answered ? (

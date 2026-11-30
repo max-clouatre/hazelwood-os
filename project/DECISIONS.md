@@ -66,3 +66,6 @@ Pets can get hungry or want a cuddle but never sick, sad for good, or gone: stat
 
 ## D-29: third-party graphics toolkit only as an on-demand lab (2026-11-20)
 ink-studio is MIT (keep the licence file with any copy we ship) but large (4 MB minified) and needs WebGL2 and newer syntax. We vendor a pinned, transpiled copy under `public/ink/` (regenerate with `scripts/vendor-ink.js`), keep it out of the offline precache and out of the app bundle, and load it only from the Grown-up lab, with fallbacks. Adopting it for the live game is a separate decision that waits for a measured fps on the family tablet.
+
+## D-30: painted art from the PC's image model, next to the code-drawn art (2026-11-30)
+Max asked for better art made with the image generator. Generated paintings are now allowed next to the SVG drawn in code. They come only from the Qwen-Image lab on Max's PC, in one Storybook Grove sticker style (`tools/art/build_prompts.py`). There are no real photos and no children in prompts: the profiles get mascots (a unicorn and a kitten). Every painting is optional. The app shows the emoji when a file is missing, and the Grown-up area has an off switch. The model's licence is research and non-commercial, and the repo is public, so pushing paintings needs Max's yes, and selling the app would mean redoing the art (`PLAN-ART.md`).
