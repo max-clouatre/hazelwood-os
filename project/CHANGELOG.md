@@ -2,6 +2,12 @@
 
 Verification column: **F** = fast e2e suite passed, **S** = slow suite passed, **B** = built only, **-** = not run.
 
+## 2026-11-30: painted art is live (batch 1)
+- 47 paintings from the Qwen-Image lab on Max's PC are now in the app: all 17 home cards, a unicorn for Hazel and a kitten for Violet on "Who is playing?", and every thing in Sink or Float and Magnet Mystery. Max said yes to publishing them in this public repo. The model's licence is research and non-commercial, which fits a family app nobody sells (D-30).
+- Art adds about 0.9 MB to the offline download (precache now 2.3 MB).
+- New `tests/tools/painted-art-sim.js` checks the art without a browser. It mounts the real screens in jsdom with the real list of paintings and checks that both girls' homes, the mascots, Sink or Float and Magnet Mystery show paintings, that the Grown-up switch brings the emojis back, and that React logs no errors.
+- Verification: **B** plus the jsdom check (all pass). The browser e2e test `painted-art` and its screenshots were **not run**: this sandbox has no Chromium. Layout (no sideways overflow on the cards) still needs a look on the tablet.
+
 ## 2026-11-30: painted art, wiring and batch 1 plan (branch)
 - The app can now show **painted pictures** from the PC's image lab on the home cards, the "Who is playing?" mascots, Sink or Float and Magnet Mystery. Each one falls back to the emoji until its painting exists. Grown-up area > Pictures switches them off (saved; old saves default to on).
 - Batch 1 is 47 paintings × 2 seeds in one Storybook Grove sticker style. `tools/art/build_prompts.py` writes the lab's prompt file. `tools/art/make_kids_art.py` picks a seed, cleans, trims and shrinks each painting into `app/src/art/` and makes a contact sheet. Plan and licence note: `project/PLAN-ART.md`, D-30.
